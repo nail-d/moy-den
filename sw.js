@@ -1,5 +1,5 @@
 // Мой день — работает без интернета. При обновлении файлов на GitHub поменяй номер версии.
-const CACHE = 'moy-den-v2';
+const CACHE = 'moy-den-v3';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
@@ -15,7 +15,8 @@ self.addEventListener('fetch', e => {
   if (new URL(req.url).hostname === 'api.github.com') return;
   // Страница: сначала сеть (чтобы сразу видеть обновления), без сети — из кэша
   if (req.mode === 'navigate') {
-    e.respondWith(fetch(req).then(r => { const c = r.clone(); caches.open(CACHE).then(ca => ca.put('./index.html', c)); return r; })
+    // всегда сверяемся с сервером, чтобы новая версия появлялась сразу
+    e.respondWith(fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }).then(r => { const c = r.clone(); caches.open(CACHE).then(ca => ca.put('./index.html', c)); return r; })
       .catch(() => caches.match('./index.html')));
     return;
   }
