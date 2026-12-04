@@ -58,8 +58,9 @@ h1{font:700 clamp(30px,4.4vw,48px)/1.05 Unbounded,system-ui,sans-serif;letter-sp
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,2.4vw,28px);box-shadow:0 2px 0 var(--line)}
 h2{font:600 22px/1.2 Unbounded,sans-serif;margin:0 0 4px;letter-spacing:-.01em}
 .hint{color:var(--mute);font-size:14px;margin:0 0 14px}
-.task{display:grid;grid-template-columns:4.6em 48px minmax(0,1fr) 44px;align-items:center;border-top:1px solid var(--line);padding:4px 0}
-.time{font:500 20px/1 Unbounded,sans-serif;color:var(--g);white-space:nowrap}
+.task{display:grid;grid-template-columns:5.4em 48px minmax(0,1fr) 44px;column-gap:6px;align-items:center;border-top:1px solid var(--line);padding:4px 0}
+.time{font:500 18px/1 Unbounded,sans-serif;color:var(--g);white-space:nowrap;font-variant-numeric:tabular-nums}
+.tline{display:flex;align-items:baseline;min-width:0}.tline .txt{flex:1 1 auto;min-width:0}
 .time.no{color:var(--mute);opacity:.6}
 .chk{width:36px;height:36px;border-radius:50%;border:2.5px solid var(--g);background:transparent;cursor:pointer;display:grid;place-items:center;padding:0;margin:4px}
 .chk svg{width:20px;height:20px;opacity:0}
@@ -81,6 +82,16 @@ input{min-height:44px}
 .note{font-size:13px;color:var(--mute);margin:14px 0 0}
 #notes{grid-area:notes}#plan{grid-area:plan}#habc{grid-area:hab}
 textarea{width:100%;min-height:150px;padding:12px;line-height:1.5;resize:vertical}
+.noted{min-height:150px;border:1.5px solid var(--line);border-radius:12px;padding:12px;line-height:1.55;background:var(--bg);outline:none;overflow-wrap:anywhere;white-space:pre-wrap}
+.noted:focus{border-color:var(--g)}
+.noted:empty::before{content:attr(data-ph);color:var(--mute);pointer-events:none}
+.ntool{display:flex;align-items:center;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+.ntl{font-size:14px;color:var(--mute);margin-right:2px}
+.hlb{width:40px;height:40px;border:1.5px solid var(--line);border-radius:10px;background:transparent;cursor:pointer;display:grid;place-items:center;padding:0}
+.hlb i{width:22px;height:16px;border-radius:4px;display:block}
+.hlx{font-size:15px;color:var(--mute)}
+.hl-y{background:#ffe066}.hl-g{background:#a8ecb8}.hl-p{background:#ffbdd3}.hl-b{background:#b9dcff}
+mark.hl-y,mark.hl-g,mark.hl-p,mark.hl-b{color:#12201a;border-radius:3px;padding:0 1px}
 .hab{display:grid;grid-template-columns:58px minmax(0,1fr) 52px 40px;gap:2px 8px;align-items:center;border-top:1px solid var(--line);padding:12px 0}
 .fl{display:flex;flex-direction:column;align-items:center;line-height:1}
 .fl svg{width:30px;height:30px}
@@ -113,18 +124,25 @@ textarea{width:100%;min-height:150px;padding:12px;line-height:1.5;resize:vertica
 .wd.td{border-color:var(--sun);box-shadow:inset 0 0 0 1px var(--sun)}
 .wh{width:100%;border:0;background:transparent;cursor:pointer;text-align:left;padding:4px;border-radius:10px;display:block}
 .wh:hover{background:var(--g2)}
-.wh span{color:var(--mute);font-size:14px}.wh b{font:700 22px/1.1 Unbounded,sans-serif;display:block}
+.wh span{color:var(--mute);font-size:14px;white-space:nowrap}.wh b{font:700 26px/1.1 Unbounded,sans-serif;display:block}
 .bar{height:6px;border-radius:3px;background:var(--g2);margin:8px 4px 6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--g)}
-.wt{display:flex;align-items:center;gap:6px;padding:4px 0;font-size:14px;border-top:1px solid var(--line)}
+.wt{display:grid;grid-template-columns:26px minmax(0,1fr);align-items:start;gap:8px;padding:6px 0;font-size:14px;line-height:1.35;border-top:1px solid var(--line)}
+.wt.empty0{display:block;color:var(--mute)}
+.wtx{min-width:0;overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto;padding-top:3px}
+.wt .tm{display:block;font-size:13px}
+.wt.done .wtx{text-decoration:line-through;color:var(--mute)}
 .wt .chk{width:26px;height:26px;margin:0;flex:none;border-width:2px}.wt .chk svg{width:15px;height:15px}
 .wt .tm{color:var(--g);font-weight:600;white-space:nowrap}
-.wt.done span:last-child{text-decoration:line-through;color:var(--mute)}
-.wf{font-size:13px;color:var(--mute);margin-top:6px;display:flex;align-items:center;gap:4px}
+
+.wf{font-size:13px;color:var(--mute);margin-top:8px;display:flex;align-items:center;gap:4px;flex-wrap:wrap;white-space:nowrap}
 .wf svg{width:16px;height:16px}
 .mon{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .mh{text-align:center;color:var(--mute);font-size:14px;padding-bottom:4px}
-.mc{aspect-ratio:1/1;min-height:44px;border:1px solid var(--line);border-radius:12px;cursor:pointer;position:relative;font:600 clamp(14px,2vw,20px) Unbounded,sans-serif;display:grid;place-items:center;padding:0}
-.mc.out{opacity:.35}.mc.td{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--sun)}
+.mc{aspect-ratio:1/1;min-height:44px;border:1px solid var(--line);border-radius:12px;cursor:pointer;background:var(--card);color:var(--ink);position:relative;font:600 clamp(14px,2vw,20px) Unbounded,sans-serif;display:grid;place-items:center;padding:0}
+.mc.out{opacity:.35}
+.mc.past{color:var(--mute);background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--line) 70%,var(--card)) 0 6px,var(--card) 6px 12px)}
+.mc.past.has{color:var(--ink)}
+.wd.past{background:color-mix(in srgb,var(--line) 35%,var(--card))}.mc.td{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--sun)}
 .mc.nt::after{content:"";position:absolute;right:8px;top:8px;width:7px;height:7px;border-radius:50%;background:var(--fire)}
 .leg{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mute);margin-top:14px;flex-wrap:wrap}
 .leg i{width:22px;height:14px;border-radius:4px;display:inline-block;border:1px solid var(--line)}
@@ -223,7 +241,7 @@ mark{background:var(--sun);color:#12201a;border-radius:3px;padding:0 2px}
 [hidden]{display:none!important}
 @media(max-width:900px){.week{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.day{grid-template-columns:minmax(0,1fr);grid-template-areas:"plan" "hab" "notes"}}
-@media(max-width:420px){.task{grid-template-columns:3.9em 44px minmax(0,1fr) 40px}.time{font-size:17px}.rw{width:92px;height:92px}.rw b{font-size:20px}.hab{grid-template-columns:50px minmax(0,1fr) 50px 36px}.dots{grid-column:1/5}}
+@media(max-width:420px){.task{grid-template-columns:4.6em 44px minmax(0,1fr) 40px;column-gap:4px}.time{font-size:15px}.rw{width:92px;height:92px}.rw b{font-size:20px}.hab{grid-template-columns:50px minmax(0,1fr) 50px 36px}.dots{grid-column:1/5}}
 @media(max-width:760px){.sgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){
 .top{padding-bottom:44px}
@@ -275,7 +293,7 @@ h1{font-size:30px}
       <div id="tasks"></div>
       <form id="tf">
         <span class="tw" id="tw"><input id="tt" placeholder="Время" inputmode="numeric" maxlength="5" autocomplete="off" aria-label="Время, например 9:30 (необязательно)"><span class="tph" aria-hidden="true">Время</span></span>
-        <input class="grow" id="tx" placeholder="Что сделать?" aria-label="Новое дело" autocomplete="off">
+        <input class="grow" id="tx" spellcheck="false" placeholder="Что сделать?" aria-label="Новое дело" autocomplete="off">
         <button class="add">Добавить</button>
       </form>
     </section>
@@ -285,7 +303,7 @@ h1{font-size:30px}
       <p class="hint">Огонёк — твоя серия. Пропустишь, и он погаснет.</p>
       <div id="habits"></div>
       <form id="hf" class="hform">
-        <div class="row"><input class="grow" id="hx" placeholder="Новая привычка" aria-label="Новая привычка" autocomplete="off"></div>
+        <div class="row"><input class="grow" id="hx" spellcheck="false" placeholder="Новая привычка" aria-label="Новая привычка" autocomplete="off"></div>
         <div class="pills" role="group" aria-label="Как часто">
           <button type="button" class="pill" data-f="d" aria-pressed="true">Каждый день</button>
           <button type="button" class="pill" data-f="w" aria-pressed="false">N раз в неделю</button>
@@ -302,7 +320,15 @@ h1{font-size:30px}
       <div class="nhead"><h2 id="h-notes">Заметки</h2><button class="link" id="allnotes">Все заметки</button></div>
       <p class="hint" id="nlabel">Как прошёл день?</p>
       <div class="mood" id="mood" role="group" aria-label="Настроение"></div>
-      <textarea id="note" placeholder="Мысли, итоги дня, что не забыть…" aria-labelledby="h-notes"></textarea>
+      <div class="ntool" role="toolbar" aria-label="Выделить цветом">
+        <span class="ntl">Выделить:</span>
+        <button type="button" class="hlb" data-hl="y" aria-label="Жёлтым"><i class="hl-y"></i></button>
+        <button type="button" class="hlb" data-hl="g" aria-label="Зелёным"><i class="hl-g"></i></button>
+        <button type="button" class="hlb" data-hl="p" aria-label="Розовым"><i class="hl-p"></i></button>
+        <button type="button" class="hlb" data-hl="b" aria-label="Голубым"><i class="hl-b"></i></button>
+        <button type="button" class="hlb hlx" data-hl="x" aria-label="Убрать выделение">✕</button>
+      </div>
+      <div id="note" class="noted" contenteditable="true" spellcheck="false" autocorrect="off" role="textbox" aria-multiline="true" aria-labelledby="h-notes" data-ph="Мысли, итоги дня, что не забыть… Выдели текст и нажми цвет."></div>
     </section>
   </div>
 
@@ -310,7 +336,7 @@ h1{font-size:30px}
 
   <section class="card" id="vmonth" hidden aria-label="Месяц">
     <div class="mon" id="month"></div>
-    <div class="leg">Меньше <i style="background:var(--bg)"></i><i style="background:color-mix(in srgb,var(--g) 30%,var(--bg))"></i><i style="background:color-mix(in srgb,var(--g) 65%,var(--bg))"></i><i style="background:var(--g)"></i> больше сделано · <span style="color:var(--fire)">●</span> есть заметка · точка внизу — настроение · нажми на день, чтобы увидеть итоги</div>
+    <div class="leg">Меньше <i style="background:var(--bg)"></i><i style="background:color-mix(in srgb,var(--g) 30%,var(--bg))"></i><i style="background:color-mix(in srgb,var(--g) 65%,var(--bg))"></i><i style="background:var(--g)"></i> больше сделано · заштрихованы прошедшие дни · <span style="color:var(--fire)">●</span> есть заметка · точка внизу — настроение · нажми на день, чтобы увидеть итоги</div>
   </section>
   <div id="vstats" hidden>
     <section class="card" aria-labelledby="st-h">
@@ -335,7 +361,7 @@ h1{font-size:30px}
       <div id="fsetup">
         <div class="flabel">Сколько минут</div><div class="pills" id="fmins"></div>
         <div class="flabel">На что</div><div class="pills" id="fhabs"></div>
-        <input id="flab" placeholder="Что делаешь? (необязательно)" aria-label="Что делаешь" autocomplete="off">
+        <input id="flab" spellcheck="false" placeholder="Что делаешь? (необязательно)" aria-label="Что делаешь" autocomplete="off">
         <button class="add big" id="fstart">Посадить дерево</button>
       </div>
       <div id="fctl" hidden><div class="frow"><button class="add big" id="fpause">Пауза</button><button class="ghost" id="fgive">Сдаться</button></div></div>
@@ -393,12 +419,41 @@ const raz=n=>n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?'раза':'раз';
 const TICK='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const FLAME='<svg viewBox="0 0 24 24" aria-hidden="true"><path class="o" fill="#ff7a1a" d="M12 2c1 3.6 5.5 5.6 5.5 11a5.5 5.5 0 0 1-11 0c0-2.4 1.1-4 2.4-5.2.2 1.7 1 2.8 2.1 3.3C10.4 7.8 11.1 4.8 12 2z"/><path class="i" fill="#ffcf3f" d="M12 13.2c1 1.2 2.1 2.1 2.1 3.6a2.1 2.1 0 0 1-4.2 0c0-1.3.9-2.3 2.1-3.6z"/></svg>';
 
-function mig(o){if(!o||!o.tasks)return null;o.notes=o.notes||{};o.mood=o.mood||{};o.rep=o.rep||[];o.rep.forEach(r=>{r.skip=r.skip||{}});o.sessions=o.sessions||[];o.run=o.run||null;o.habits=o.habits||[];
+function mig(o){if(!o||!o.tasks)return null;o.notes=o.notes||{};o.noteH=o.noteH||{};o.mood=o.mood||{};o.rep=o.rep||[];o.rep.forEach(r=>{r.skip=r.skip||{}});o.sessions=o.sessions||[];o.run=o.run||null;o.habits=o.habits||[];
   o.habits.forEach(h=>{h.f=h.f||{k:'d'};h.days=h.days||{};h.mins=h.mins||{};if(!h.c){const ks=Object.keys(h.days).sort();h.c=ks[0]&&ks[0]<TODAY?ks[0]:TODAY}});if(o.r!==3)return null;
   if(!o.mv){o.sessions.forEach(x=>{const h=x.ok&&x.hid&&o.habits.find(y=>y.id===x.hid);if(h)h.mins[x.date]=(h.mins[x.date]||0)+x.min});o.mv=1}
   o.v=2;return o}
-const fresh=()=>({v:2,r:3,mv:1,tasks:{},habits:[],notes:{},mood:{},rep:[],sessions:[],run:null});
-const MOOD=[{n:'Плохо',c:'#8c96a3'},{n:'Так себе',c:'#7fb0d6'},{n:'Норм',c:'#f2c14e'},{n:'Хорошо',c:'#8cc66b'},{n:'Отлично',c:'#1f9a55'}];
+const fresh=()=>({v:2,r:3,mv:1,tasks:{},habits:[],notes:{},noteH:{},mood:{},rep:[],sessions:[],run:null});
+const MOOD=[{n:'Плохо',c:'#e0453a'},{n:'Так себе',c:'#f2a09a'},{n:'Норм',c:'#f2c14e'},{n:'Хорошо',c:'#8cc66b'},{n:'Отлично',c:'#1f9a55'}];
+const HLC={y:'#ffe066',g:'#a8ecb8',p:'#ffbdd3',b:'#b9dcff'};
+let noteDay=null;
+function hlKey(color){if(!color)return null;const t=document.createElement('i');
+  for(const k in HLC){t.style.backgroundColor=HLC[k];if(t.style.backgroundColor===color)return k}return null}
+/* превращает содержимое редактора в безопасный HTML: только текст, переносы и <mark> четырёх цветов */
+function cleanNote(root){const seg=[];/* куски: {t:'текст',c:'y'|null} или {br:1} */
+  const walk=(n,cur)=>{n.childNodes.forEach(c=>{
+    if(c.nodeType===3){if(c.nodeValue)seg.push({t:c.nodeValue,c:cur});return}
+    if(c.nodeType!==1)return;const tg=c.tagName;
+    if(tg==='BR'){seg.push({br:1});return}
+    const block=tg==='DIV'||tg==='P'||tg==='LI',lastBr=()=>!seg.length||seg[seg.length-1].br;
+    if(block&&!lastBr())seg.push({br:1});
+    let k=cur;
+    if(tg==='MARK'){const m=(c.className||'').match(/hl-([ygpb])/);if(m)k=m[1]}
+    if(c.style&&c.style.backgroundColor)k=hlKey(c.style.backgroundColor);
+    walk(c,k);
+    if(block&&!lastBr())seg.push({br:1})})};
+  walk(root,null);
+  while(seg.length&&seg[seg.length-1].br)seg.pop();
+  let out='',open=null;
+  seg.forEach(x=>{const want=x.br?null:x.c;
+    if(open!==want){if(open)out+='</mark>';if(want)out+=`<mark class="hl-${want}">`;open=want}
+    out+=x.br?'<br>':esc(x.t)});
+  if(open)out+='</mark>';return out}
+function cleanHTML(str){const t=document.createElement('template');t.innerHTML=str;return cleanNote(t.content)}
+function editorHTML(k){return noteHTML(k).replace(/<mark class="hl-([ygpb])">/g,(m,c)=>`<span style="background-color:${HLC[c]}">`).replace(/<\/mark>/g,'</span>')}
+function noteHTML(k){return S.noteH&&S.noteH[k]?cleanHTML(S.noteH[k]):esc(S.notes[k]||'').replace(/\n/g,'<br>')}
+function noteSave(){const ed=$('note'),txt=ed.innerText.replace(/\u00a0/g,' ').replace(/\n{3,}/g,'\n\n').trim();
+  S.noteH=S.noteH||{};if(txt){S.notes[day]=txt;S.noteH[day]=cleanNote(ed)}else{delete S.notes[day];delete S.noteH[day]}save()}
 const pl=(n,a,b,c)=>{const m=n%10,h=n%100;return m===1&&h!==11?a:m>=2&&m<=4&&(h<12||h>14)?b:c};
 
 function scheduled(h,k){return h.f.k!=='s'||h.f.w.includes(wdi(k))}
@@ -470,7 +525,7 @@ function render(){
   const fm=S.sessions.filter(x=>x.ok&&x.date===TODAY).reduce((a,x)=>a+x.min,0);
   $('fbm').textContent=S.run?(S.run.pausedAt?'на паузе':'идёт таймер'):fm?fmtMin(fm)+' сегодня':'посадить дерево';
   $('fbi').innerHTML=tree(2,S.run?.6:1,false);
-  if(view==='day'){renderTasks();renderHabits();renderMood();if(document.activeElement!==$('note'))$('note').value=S.notes[day]||''}
+  if(view==='day'){renderTasks();renderHabits();renderMood();if(document.activeElement!==$('note')||noteDay!==day){$('note').innerHTML=editorHTML(day);noteDay=day}}
   if(view==='stats')renderStats();
   if(view==='week')renderWeek(keys);
   if(view==='month')renderMonth();
@@ -540,7 +595,7 @@ function renderTasks(){
   $('tasks').innerHTML=(ts.length?ts.map(t=>`<div class="task${t.d?' done':''}${t.imp?' imp':''}" data-id="${t.id}" data-k="${day}">
     <button class="time${t.t?'':' no'}" data-a="tm" aria-label="Изменить время">${t.t?esc(t.t):'—'}</button>
     <button class="chk" data-a="tg" aria-pressed="${t.d}" aria-label="Сделано: ${esc(t.x)}">${TICK}</button>
-    <span>${t.imp?'<span class="star" aria-label="важное">★</span>':''}<span class="txt" contenteditable="plaintext-only" data-a="ed" spellcheck="false">${esc(t.x)}</span>${t.rid?'<span class="rpi" title="повторяется">↻</span>':''}</span>
+    <span class="tline">${t.imp?'<span class="star" aria-label="важное">★</span>':''}<span class="txt" contenteditable="plaintext-only" data-a="ed" spellcheck="false">${esc(t.x)}</span>${t.rid?'<span class="rpi" title="повторяется">↻</span>':''}</span>
     <button class="del more" data-a="tmore" aria-label="Действия с делом">⋯</button></div>`).join(''):'<div class="empty">На этот день пока ничего. Добавь первое дело ниже.</div>')
     +(left&&day<=TODAY?`<button class="link movall" data-a="movall">${day===TODAY?'Перенести на завтра':'Перенести на следующий день'}</button>`:'');
 }
@@ -558,18 +613,18 @@ function renderHabits(){
 }
 function renderWeek(keys){
   $('week').innerHTML=keys.map((k,i)=>{const T=sorted(dayTasks(k)),s=stats([k]),p=s.t?Math.round(s.td/s.t*100):0;
-    return`<div class="wd${k===TODAY?' td':''}"><button class="wh" data-a="go" data-k="${k}"><span>${WD[i]}</span><b>${parse(k).getDate()} ${fShort.format(parse(k)).split(' ')[1]||''}</b></button>
+    return`<div class="wd${k===TODAY?' td':''}${k<TODAY?' past':''}"><button class="wh" data-a="go" data-k="${k}"><span>${WD[i]} · ${(fShort.format(parse(k)).split(' ')[1]||'').replace('.','')}</span><b>${parse(k).getDate()}</b></button>
     <div class="bar"><i style="width:${p}%"></i></div>
-    ${T.map(t=>`<div class="wt${t.d?' done':''}" data-id="${t.id}" data-k="${k}"><button class="chk" data-a="tg" aria-label="Сделано: ${esc(t.x)}">${TICK}</button>${t.t?`<span class="tm">${esc(t.t)}</span>`:''}<span>${t.imp?'<span class="star">★</span>':''}${esc(t.x)}</span></div>`).join('')||'<div class="wt" style="color:var(--mute)">Дел нет</div>'}
-    <div class="wf">${S.habits.length?FLAME+` привычки ${s.hd} из ${s.h}`:''}${S.notes[k]?' · заметка':''}</div></div>`}).join('');
+    ${T.map(t=>`<div class="wt${t.d?' done':''}" data-id="${t.id}" data-k="${k}"><button class="chk" data-a="tg" aria-label="Сделано: ${esc(t.x)}">${TICK}</button><div class="wtx">${t.t?`<span class="tm">${esc(t.t)}</span>`:''}${t.imp?'<span class="star">★</span>':''}${esc(t.x)}</div></div>`).join('')||'<div class="wt empty0">Дел нет</div>'}
+    <div class="wf">${s.h?FLAME+` ${s.hd} из ${s.h}`:''}${S.notes[k]?`<span>${s.h?'· ':''}заметка</span>`:''}</div></div>`}).join('');
 }
 function renderMonth(){
   const mk=monthKeys(),st=weekStart(mk[0]),en=add(weekStart(mk[mk.length-1]),6),m=parse(day).getMonth();
   let h=WD.map(w=>`<div class="mh">${w}</div>`).join(''),k=st;
   while(k<=en){const s=stats([k]),tot=s.t+s.h,p=tot?(s.td+s.hd)/tot:0,pc=Math.round(p*100);
-    const bg=tot&&k<=TODAY?`background:color-mix(in srgb,var(--g) ${pc}%,var(--bg));${pc>55?'color:#fff;':''}`:'';
+    const bg=tot&&k<=TODAY&&pc>0?`background:color-mix(in srgb,var(--g) ${pc}%,var(--card));${pc>55?'color:#fff;':''}`:'';
     const md=S.mood[k]?`<i class="mdot" style="background:${MOOD[S.mood[k]-1].c}"></i>`:'';
-    h+=`<button class="mc${parse(k).getMonth()!==m?' out':''}${k===TODAY?' td':''}${S.notes[k]?' nt':''}" style="${bg}" data-a="sum" data-k="${k}" aria-label="${fLong.format(parse(k))}: сделано ${pc}%">${parse(k).getDate()}${md}</button>`;k=add(k,1)}
+    h+=`<button class="mc${parse(k).getMonth()!==m?' out':''}${k===TODAY?' td':''}${k<TODAY?' past':''}${bg?' has':''}${S.notes[k]?' nt':''}" style="${bg}" data-a="sum" data-k="${k}" aria-label="${fLong.format(parse(k))}: сделано ${pc}%">${parse(k).getDate()}${md}</button>`;k=add(k,1)}
   $('month').innerHTML=h;
 }
 
@@ -609,10 +664,10 @@ function habForm(){return`<div class="pills" role="group" aria-label="Как ч�
 function openHabitSheet(id){const h=S.habits.find(x=>x.id===id);if(!h)return;eF=h.f.k;eN=h.f.n||3;eDays=[...(h.f.w||[])];eTm=!!h.tm;
   const i=S.habits.indexOf(h);
   openSheet(`<h2>Привычка</h2>
-  <label class="sl" for="he-n" style="display:block">Название</label><input id="he-n" value="${esc(h.n)}" autocomplete="off">
+  <label class="sl" for="he-n" style="display:block">Название</label><input id="he-n" spellcheck="false" value="${esc(h.n)}" autocomplete="off">
   <div class="sl">Как часто</div><div id="hfbox">${habForm()}</div>
   <div class="sl">Время</div><div class="pills"><button type="button" class="pill" id="etm" aria-pressed="${eTm}">⏱ Учитывать время</button></div>
-  <p class="hint" style="margin-top:6px">Если включено, при отметке спросит, сколько потратил. Для «выпить витамины» не нужно.</p>
+  <p class="hint" style="margin-top:6px">Если включено, при отметке спросит, сколько потратил.</p>
   <div class="acts"><button class="add" data-s="hsave" style="min-height:48px">Сохранить</button><span class="err" id="he-err"></span></div>
   <div class="sl">Порядок</div>
   <div class="act2"><button class="act" data-s="hup" ${i===0?'disabled':''}>↑ Выше</button><button class="act" data-s="hdown" ${i===S.habits.length-1?'disabled':''}>↓ Ниже</button></div>
@@ -642,11 +697,11 @@ function openSummary(k){const T=sorted(dayTasks(k)),s=stats([k]),ss=S.sessions.f
   <div class="sl">Дела</div>${T.length?'<ul class="sl-list">'+T.map(t=>`<li class="${t.d?'ok':''}"><span class="mk">${t.d?'✓':'○'}</span><span>${t.t?'<b>'+esc(t.t)+'</b> ':''}${t.imp?'<span class="star">★</span>':''}${esc(t.x)}</span></li>`).join('')+'</ul>':'<p class="hint">Дел не было.</p>'}
   ${habs.length?'<div class="sl">Привычки</div><ul class="sl-list">'+habs.map(h=>`<li class="${h.days[k]?'ok':''}"><span class="mk">${h.days[k]?'✓':'○'}</span><span>${esc(h.n)}${h.mins&&h.mins[k]?' · '+fmtMin(h.mins[k]):''}</span></li>`).join('')+'</ul>':''}
   ${ss.length?`<div class="sl">Лес</div><div class="trees">${ss.map(x=>`<svg viewBox="14 20 72 74" aria-hidden="true"><ellipse cx="50" cy="89" rx="18" ry="3.5" fill="color-mix(in srgb,var(--g) 30%,var(--g2))"/>${tree(x.kind||0,1,!x.ok)}</svg>`).join('')}</div>`:''}
-  ${nt?`<div class="sl">Заметка</div><p class="ntext">${esc(nt.length>700?nt.slice(0,700)+'…':nt)}</p>`:''}
+  ${nt?`<div class="sl">Заметка</div><p class="ntext">${nt.length>900?esc(nt.slice(0,900))+'…':noteHTML(k)}</p>`:''}
   <div class="acts"><button class="add big" data-s="goday" data-k="${k}" style="margin-top:0">Открыть день</button></div>`,{type:'sum',k})}
 
 /* все заметки с поиском */
-function openNotes(){openSheet(`<h2>Все заметки</h2><input id="nsearch" type="search" placeholder="Поиск по заметкам" autocomplete="off" aria-label="Поиск по заметкам" style="margin:8px 0 4px"><p class="hint" id="ncount" style="margin:6px 0"></p><div id="nlist"></div>`,{type:'notes'});drawNotes('')}
+function openNotes(){openSheet(`<h2>Все заметки</h2><input id="nsearch" type="search" spellcheck="false" placeholder="Поиск по заметкам" autocomplete="off" aria-label="Поиск по заметкам" style="margin:8px 0 4px"><p class="hint" id="ncount" style="margin:6px 0"></p><div id="nlist"></div>`,{type:'notes'});drawNotes('')}
 function drawNotes(q){q=q.trim().toLowerCase();
   const ks=[...new Set([...Object.keys(S.notes),...Object.keys(S.mood)])].sort().reverse();
   const res=ks.filter(k=>!q||(S.notes[k]||'').toLowerCase().includes(q));
@@ -808,7 +863,21 @@ main.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.isContentEditab
 main.addEventListener('click',e=>{const m=e.target.closest('[data-mood]');if(!m)return;const v=+m.dataset.mood;if(S.mood[day]===v)delete S.mood[day];else S.mood[day]=v;save();renderMood()});
 $('allnotes').onclick=()=>openNotes();
 document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{statP=b.dataset.p;try{localStorage.setItem('planner-statp',statP)}catch(e){}render()});
-$('note').addEventListener('input',()=>{const v=$('note').value;if(v)S.notes[day]=v;else delete S.notes[day];save()});
+/* заметки: текст (для поиска) + безопасная разметка с выделениями */
+$('note').addEventListener('input',noteSave);
+$('note').addEventListener('paste',e=>{e.preventDefault();const t=(e.clipboardData||window.clipboardData).getData('text/plain');document.execCommand('insertText',false,t)});
+let noteRange=null;
+document.addEventListener('selectionchange',()=>{const sel=getSelection();if(sel.rangeCount&&$('note').contains(sel.anchorNode))noteRange=sel.getRangeAt(0).cloneRange()});
+document.querySelectorAll('.hlb').forEach(b=>{
+  b.addEventListener('mousedown',e=>e.preventDefault());
+  b.addEventListener('click',()=>{const ed=$('note');
+    if(!noteRange||noteRange.collapsed){toast('Сначала выдели текст в заметке',false);return}
+    ed.focus();const sel=getSelection();sel.removeAllRanges();sel.addRange(noteRange);
+    try{document.execCommand('styleWithCSS',false,true)}catch(e){}
+    document.execCommand('hiliteColor',false,b.dataset.hl==='x'?'transparent':HLC[b.dataset.hl]);
+    sel.collapseToEnd();noteSave();ed.innerHTML=editorHTML(day);placeEnd(ed)})});
+function placeEnd(el){const r=document.createRange();r.selectNodeContents(el);r.collapse(false);const s=getSelection();s.removeAllRanges();s.addRange(r)}
+
 $('undo').onclick=()=>{if(!lastDel)return;
   if(lastDel.kind==='t')tasksOf(lastDel.day).splice(lastDel.i,0,lastDel.item);else S.habits.splice(lastDel.i,0,lastDel.item);
   lastDel=null;save();render();$('toast').classList.remove('show')};
